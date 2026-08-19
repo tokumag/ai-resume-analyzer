@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Resume Analyzer — Intelligent ATS Scoring & Optimization</title>
+  <meta name="description" content="AI-powered resume optimization and ATS scanner. Get holistic 0-100 scores, actionable rewrites, keyword gap analysis, and recruiter insights using Gemini.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Navigation Header -->
+    <header>
+      <a href="/" class="logo" id="logo-link">
+        <div class="logo-icon">⚡</div>
+        <div class="logo-text">
+          <h1>ResumeAI</h1>
+          <span>Intelligent ATS Analyzer</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a href="/docs" target="_blank" class="btn-secondary" id="api-docs-btn">
+          <span>📖</span> API Docs
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="hero-badge">🚀 Powered by Gemini 3.5 & Multimodal Vision</div>
+        <h2>Optimize Your Resume for Real ATS & Recruiters</h2>
+        <p>Upload your PDF or image resume (PNG, JPG, WEBP) to receive instant 0–100 scoring, deterministic ATS compatibility checks, keyword gap analysis, and actionable bullet rewrites.</p>
+      </section>
+
+      <!-- Upload Section -->
+      <section class="upload-card" id="upload-section">
+        <form id="analysis-form">
+          <div class="dropzone" id="dropzone">
+            <div class="dropzone-icon">📄</div>
+            <div class="dropzone-title">Drag & drop your resume (PDF or Image) here</div>
+            <div class="dropzone-subtitle">Supports PDF, PNG, JPG, and WEBP files up to 10MB</div>
+            <input type="file" id="file-input" class="file-input" accept=".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/png,image/jpeg,image/webp">
+          </div>
+
+          <div class="file-preview" id="file-preview">
+            <div class="file-info">
+              <div class="file-icon">📑</div>
+              <div>
+                <div class="file-name" id="preview-filename">resume.pdf</div>
+                <div class="file-size" id="preview-filesize">245 KB</div>
+              </div>
+            </div>
+            <button type="button" class="btn-remove" id="btn-remove-file" title="Remove file">✕</button>
+          </div>
+
+          <!-- Target Role Customization Accordion -->
+          <div class="options-accordion collapsed" id="options-accordion">
+            <div class="accordion-header" id="accordion-toggle">
+              <span>🎯 Optional: Target Role & Job Description Alignment</span>
+              <span id="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+              <div class="form-group">
+                <label for="target-role" class="form-label">Target Job Title</label>
+                <input type="text" id="target-role" class="form-input" placeholder="e.g. Senior Backend Engineer">
+              </div>
+              <div class="form-group">
+                <label for="job-description" class="form-label">Job Description / Requirements</label>
+                <textarea id="job-description" class="form-textarea" placeholder="Paste the job description or key required qualifications..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Form Controls -->
+          <div class="upload-controls">
+            <button type="button" class="btn-demo" id="btn-load-demo">
+              ✨ Load Sample Resume
+            </button>
+            <button type="submit" class="btn-primary" id="btn-analyze" disabled>
+              <span>🔍</span> Analyze Resume
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Loading State -->
+      <section class="loading-container" id="loading-state">
+        <div class="spinner"></div>
+        <div class="loading-text" id="loading-title">Analyzing Resume...</div>
+        <div class="loading-subtext" id="loading-subtitle">Extracting text layers and evaluating ATS compatibility heuristics...</div>
+      </section>
+
+      <!-- Analysis Results Dashboard -->
+      <section id="results-section">
+        <!-- Results Top Bar -->
+        <div class="results-header">
+          <div class="results-title">
+            <h3 id="res-candidate-name">Alex Mercer</h3>
+            <div class="results-meta" id="res-meta">resume.pdf • Analyzed on August 19, 2026</div>
+          </div>
+          <div class="results-export-btns">
+            <button class="btn-secondary" id="btn-print-report">🖨️ Print / PDF Report</button>
+            <button class="btn-secondary" id="btn-export-json">💾 Export JSON</button>
+            <button class="btn-secondary" id="btn-new-analysis">🔄 New Analysis</button>
+          </div>
+        </div>
+
+        <!-- Top Overview: Score Ring + Executive Summary & Subscores -->
+        <div class="overview-grid">
+          <div class="score-card">
+            <div class="score-circle">
+              <svg viewBox="0 0 140 140">
+                <circle class="score-bg" cx="70" cy="70" r="60"></circle>
+                <circle class="score-fill" id="score-circle-fill" cx="70" cy="70" r="60"></circle>
+              </svg>
+              <div class="score-value" id="overall-score-num">88</div>
+            </div>
+            <div class="score-label">Overall Resume Score</div>
+            <div class="score-badge" id="overall-score-badge">Strong Match</div>
+          </div>
+
+          <div class="summary-card">
+            <div class="executive-summary" id="executive-summary-text">
+              Strong technical profile with excellent demonstrated impact and clear quantifiable achievements.
+            </div>
+            <div class="subscores-grid">
+              <div class="subscore-item">
+                <div class="subscore-header">
+                  <span>Impact & Metrics</span>
+                  <span id="score-impact">90/100</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" id="bar-impact"></div></div>
+              </div>
+              <div class="subscore-item">
+                <div class="subscore-header">
+                  <span>Brevity & Conciseness</span>
+                  <span id="score-brevity">85/100</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" id="bar-brevity"></div></div>
+              </div>
+              <div class="subscore-item">
+                <div class="subscore-header">
+                  <span>Style & Tone</span>
+                  <span id="score-style">92/100</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" id="bar-style"></div></div>
+              </div>
+              <div class="subscore-item">
+                <div class="subscore-header">
+                  <span>Structure & Layout</span>
+                  <span id="score-structure">88/100</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" id="bar-structure"></div></div>
+              </div>
+              <div class="subscore-item">
+                <div class="subscore-header">
+                  <span>Skills Alignment</span>
+                  <span id="score-skills">85/100</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" id="bar-skills"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Target Role Fit (Optional) -->
+        <div class="section-card" id="target-fit-card" style="display: none;">
+          <div class="card-title"><span>🎯</span> Target Role Alignment: <span id="fit-role-title"></span></div>
+          <div style="margin-bottom: 12px; font-weight: 600;">Match Score: <span id="fit-score-val" style="color: var(--accent-secondary);"></span></div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div>
+              <h5 style="color: var(--success); font-size: 0.85rem; margin-bottom: 6px;">Key Strengths</h5>
+              <ul id="fit-strengths" style="padding-left: 20px; font-size: 0.85rem; color: var(--text-secondary);"></ul>
+            </div>
+            <div>
+              <h5 style="color: var(--warning); font-size: 0.85rem; margin-bottom: 6px;">Critical Gaps</h5>
+              <ul id="fit-gaps" style="padding-left: 20px; font-size: 0.85rem; color: var(--text-secondary);"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- ATS Compatibility Checks -->
+        <div class="section-card">
+          <div class="card-title"><span>🤖</span> ATS Compatibility Matrix</div>
+          <div class="ats-filter-bar">
+            <button class="filter-btn active" data-filter="all">All Checks (<span id="count-all">0</span>)</button>
+            <button class="filter-btn" data-filter="passed">Passed (<span id="count-passed">0</span>)</button>
+            <button class="filter-btn" data-filter="failed">Issues (<span id="count-failed">0</span>)</button>
+          </div>
+          <div class="ats-list" id="ats-checklist">
+            <!-- Dynamic ATS items -->
+          </div>
+        </div>
+
+        <!-- Actionable Improvement Suggestions -->
+        <div class="section-card">
+          <div class="card-title"><span>💡</span> High-Impact Rewrite Suggestions</div>
+          <div class="suggestions-list" id="suggestions-container">
+            <!-- Dynamic Suggestion Cards -->
+          </div>
+        </div>
+
+        <!-- Keyword Gap Analysis -->
+        <div class="section-card">
+          <div class="card-title"><span>🏷️</span> Keyword & Skills Gap Analysis</div>
+          <div class="keyword-groups">
+            <div>
+              <div class="keyword-subgroup-title">Found Keywords</div>
+              <div class="tags-cloud" id="tags-found"></div>
+            </div>
+            <div>
+              <div class="keyword-subgroup-title">Missing Critical Keywords</div>
+              <div class="tags-cloud" id="tags-missing"></div>
+            </div>
+            <div>
+              <div class="keyword-subgroup-title">Recommended Skills to Add</div>
+              <div class="tags-cloud" id="tags-recommended"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section-by-Section Breakdown -->
+        <div class="section-card">
+          <div class="card-title"><span>📑</span> Section Breakdown & Feedback</div>
+          <div class="section-feedback-list" id="sections-feedback-container">
+            <!-- Dynamic Section Accordions -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <p>AI Resume Analyzer v0.1.0 • Built with FastAPI, Gemini, and PyMuPDF</p>
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
