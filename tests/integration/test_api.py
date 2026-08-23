@@ -1,6 +1,7 @@
 """Integration tests for FastAPI endpoints, middleware, and dependency injection."""
 
 import io
+import typing
 
 import pytest
 from fastapi.testclient import TestClient
@@ -13,10 +14,10 @@ from resume_analyzer.core.exceptions import (
     LLMResponseError,
 )
 from resume_analyzer.main import create_app
-from resume_analyzer.models.analysis import AnalysisResult
 from resume_analyzer.services.llm.base import BaseLLMClient
 from tests.fixtures.sample_resumes import (
     MOCK_ANALYSIS_RESULT,
+    MOCK_COVER_LETTER_RESPONSE,
     SAMPLE_RESUME_TEXT,
     create_mock_pdf_bytes,
 )
@@ -38,11 +39,13 @@ class MockLLM(BaseLLMClient):
     async def generate_json(
         self,
         prompt: str,
-        schema: type[AnalysisResult],
+        schema: type,
         system_instruction: str | None = None,
-    ) -> AnalysisResult:
+    ) -> typing.Any:
         if self.error_to_raise:
             raise self.error_to_raise
+        if getattr(schema, "__name__", "") == "CoverLetterResponse":
+            return MOCK_COVER_LETTER_RESPONSE
         return MOCK_ANALYSIS_RESULT
 
     async def extract_text_from_image(
@@ -286,3 +289,34 @@ def test_compare_mixed_resumes_endpoint(client: TestClient) -> None:
     assert res.status_code == 200
     res_data = res.json()
     assert res_data["candidate_count"] == 2
+
+
+def test_generate_cover_letter_endpoint(client: TestClient) -> None:
+    """Test POST /api/v1/generate/cover-letter endpoint."""
+    payload = {
+        "resume_text": SAMPLE_RESUME_TEXT,
+        "target_role": "Senior Backend Engineer",
+        "company_name": "Acme Corp",
+        "job_description": "FastAPI, PostgreSQL, and AWS required.",
+        "tone": "professional",
+        "applicant_name": "Alex Mercer",
+    }
+
+    res = client.post("/api/v1/generate/cover-letter", json=payload)
+    assert res.status_code == 200
+    data = res.json()
+    assert data["target_role"] == "Senior Backend Engineer"
+    assert data["company_name"] == "Acme Corp"
+    assert data["tone"] == "professional"
+    assert "cover_letter_markdown" in data
+    assert data["word_count"] > 0
+
+
+def test_generate_cover_letter_validation_error(client: TestClient) -> None:
+    """Test POST /api/v1/generate/cover-letter rejects invalid short text."""
+    payload = {
+        "resume_text": "too short",
+        "target_role": "X",
+    }
+    res = client.post("/api/v1/generate/cover-letter", json=payload)
+    assert res.status_code == 422

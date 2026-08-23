@@ -11,6 +11,7 @@ from fastapi import Depends
 from resume_analyzer.core.config import Settings, get_settings
 from resume_analyzer.services.analyzer import ResumeAnalysisService
 from resume_analyzer.services.comparison import ResumeComparisonService
+from resume_analyzer.services.cover_letter import CoverLetterService
 from resume_analyzer.services.llm.base import BaseLLMClient
 from resume_analyzer.services.llm.gemini import GeminiClient
 from resume_analyzer.services.parser import PDFParserService
@@ -56,5 +57,16 @@ def provide_comparison_service(
     """Dependency provider for ResumeComparisonService."""
     return ResumeComparisonService(
         analysis_service=analyzer,
+        settings=settings,
+    )
+
+
+def provide_cover_letter_service(
+    llm: Annotated[BaseLLMClient, Depends(provide_llm_client)],
+    settings: Annotated[Settings, Depends(provide_settings)],
+) -> CoverLetterService:
+    """Dependency provider for CoverLetterService."""
+    return CoverLetterService(
+        llm_client=llm,
         settings=settings,
     )

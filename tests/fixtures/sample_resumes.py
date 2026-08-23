@@ -11,6 +11,10 @@ from resume_analyzer.models.analysis import (
     SuggestionCategory,
     TargetRoleFit,
 )
+from resume_analyzer.models.cover_letter import (
+    CoverLetterResponse,
+    CoverLetterTone,
+)
 
 SAMPLE_RESUME_TEXT = """
 Alex Mercer
@@ -169,3 +173,25 @@ def _build_synthetic_pdf_bytes(text: str) -> bytes:
         b"0000000350 00000 n \n"
         b"trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n430\n%%EOF"
     )
+
+
+MOCK_COVER_LETTER_RESPONSE = CoverLetterResponse(
+    id="test-cl-id-1234",
+    timestamp="2026-08-19T10:00:00+00:00",
+    target_role="Senior Backend Engineer",
+    company_name="Acme Corp",
+    tone=CoverLetterTone.PROFESSIONAL,
+    cover_letter_markdown=(
+        "Dear Hiring Team,\n\n"
+        "I am writing to express my enthusiasm for the Senior Backend Engineer role at Acme Corp. "
+        "With over 6 years of experience building resilient microservices in Python, FastAPI, and Docker, "
+        "I have architected distributed systems processing 50M+ daily events while optimizing infrastructure costs.\n\n"
+        "I look forward to discussing how my experience can contribute to Acme Corp's high-scale initiatives.\n\n"
+        "Sincerely,\nAlex Mercer"
+    ),
+    word_count=72,
+    key_highlights=[
+        "Architected event-driven microservices processing 50M+ requests/day",
+        "Cut AWS cloud infrastructure costs by $120K annually",
+    ],
+)

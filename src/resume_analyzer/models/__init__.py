@@ -16,6 +16,11 @@ from resume_analyzer.models.comparison import (
     ComparisonResult,
     ScoreDiff,
 )
+from resume_analyzer.models.cover_letter import (
+    CoverLetterRequest,
+    CoverLetterResponse,
+    CoverLetterTone,
+)
 from resume_analyzer.models.resume import (
     Certification,
     ContactInfo,
@@ -35,6 +40,9 @@ __all__ = [
     "Certification",
     "ComparisonResult",
     "ContactInfo",
+    "CoverLetterRequest",
+    "CoverLetterResponse",
+    "CoverLetterTone",
     "DocumentMetadata",
     "Education",
     "KeywordAnalysis",

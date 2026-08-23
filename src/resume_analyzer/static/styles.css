@@ -976,6 +976,120 @@ header {
   color: var(--text-secondary);
 }
 
+/* Mode Switcher Tabs */
+.mode-tabs {
+  display: flex;
+  background: rgba(10, 11, 18, 0.7);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  gap: 4px;
+}
+
+.mode-tab {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  padding: 7px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.mode-tab:hover {
+  color: var(--text-primary);
+}
+
+.mode-tab.active {
+  background: var(--accent-gradient);
+  color: #ffffff;
+  box-shadow: 0 2px 14px rgba(255, 77, 38, 0.35);
+}
+
+/* Cover Letter Generator */
+.cover-letter-controls {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.cl-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.cl-body-box {
+  background: rgba(10, 11, 18, 0.6);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  font-family: var(--font-sans);
+}
+
+/* Candidate Benchmarking Leaderboard */
+.leaderboard-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.leaderboard-card:hover {
+  border-color: rgba(255, 77, 38, 0.4);
+  transform: translateY(-2px);
+}
+
+.leaderboard-card.rank-1 {
+  border-left: 5px solid #ffb300;
+}
+
+.leaderboard-card.rank-2 {
+  border-left: 5px solid #94a3b8;
+}
+
+.leaderboard-card.rank-3 {
+  border-left: 5px solid #cd7f32;
+}
+
+.rank-badge-icon {
+  font-size: 1.5rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rank-badge-icon.gold { color: #ffb300; }
+.rank-badge-icon.silver { color: #cbd5e1; }
+.rank-badge-icon.bronze { color: #d97706; }
+
+.candidate-file-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  background: rgba(255, 77, 38, 0.08);
+  border: 1px solid rgba(255, 77, 38, 0.25);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+}
+
 /* Footer */
 footer {
   text-align: center;

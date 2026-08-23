@@ -19,6 +19,7 @@ from resume_analyzer.api.middleware import (
 from resume_analyzer.api.routes import (
     analyzer_router,
     comparison_router,
+    cover_letter_router,
     health_router,
     reporter_router,
 )
@@ -81,6 +82,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(health_router, prefix="/api/v1")
     app.include_router(analyzer_router)
     app.include_router(comparison_router)
+    app.include_router(cover_letter_router)
     app.include_router(reporter_router)
 
     # 5. Static Web Dashboard Mount & Root Route
